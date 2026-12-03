@@ -1,0 +1,43 @@
+name: Publish GearShelf 0.1.0 preview
+
+on:
+  push:
+    branches: [ci/publish-gearshelf-v0.1.0]
+    paths: ['.github/workflows/publish-gearshelf-v0.1.0.yml']
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: DeuX24/RazerLite
+      TARGET: bdd1ebb27d605f88c2914a71855f9128f97033ff
+      RUN_ID: '47093925895'
+      TAG: gearshelf-v0.1.0
+    steps:
+      - name: Publish the verified Windows executable
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to replace it."
+            exit 0
+          fi
+          test "$(gh run view "$RUN_ID" --json headSha --jq .headSha)" = "$TARGET"
+          test "$(gh run view "$RUN_ID" --json conclusion --jq .conclusion)" = success
+          gh run download "$RUN_ID" --name GearShelf-Windows --dir release
+          test -s release/GearShelf.exe
+          sha256sum release/GearShelf.exe
+          cat > notes.md <<'NOTES'
+          First public Windows preview. Download **GearShelf.exe** directly; there is no installer or ZIP to unpack.
+
+          Open the EXE, then select **Start tray now** for Cloud Flight battery display and CSV logging. Configure the DeathAdder or BlackWidow in Settings. After the mouse settings are applied once, the tray's right-click menu can switch DPI.
+
+          The Windows build and automated protocol checks passed. Live device behavior and idle overhead have not yet been verified. This is a prerelease, not a stable release.
+          NOTES
+          gh release create "$TAG" release/GearShelf.exe --target "$TARGET" --title "GearShelf 0.1.0 Preview" --prerelease --latest=false --notes-file notes.md
