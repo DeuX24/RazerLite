@@ -29,7 +29,7 @@ app's startup entry or apply peripheral settings at sign-in. If you enabled
 startup in the earlier Rust preview, toggle it off and back on in GearShelf
 to point the existing startup entry at the renamed EXE.
 
-The Razer packet layouts come from the C# implementation in this repository.
+The Razer packet layouts were ported from the [historical C# implementation](https://github.com/DeuX24/RazerLite/blob/256b970622b12ef04025fc017213829d40c0dccb/RazerProtocol.cs); that app is not built or distributed with GearShelf.
 Cloud Flight wire details can be compared with the public
 [HeadsetControl protocol implementation](https://github.com/Sapd/HeadsetControl/blob/master/lib/devices/hyperx_cloud_flight.hpp).
 No source files or logs from the separate battery tray repository are included.
