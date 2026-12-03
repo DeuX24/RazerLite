@@ -1,4 +1,4 @@
-# RazerLite Rust preview
+# GearShelf Windows preview
 
 One Windows executable, no .NET runtime or Windows service. The settings window
 runs only when opened. The tray uses a native message loop and wakes every five
@@ -7,7 +7,7 @@ worker processes of the same executable and time out without blocking the tray.
 
 ## Getting started
 
-1. Download the Windows CI artifact and extract `razerlite.exe`.
+1. Download the Windows CI artifact and extract `GearShelf.exe`.
 2. Run it to open Settings. Choose **Start tray now**, and optionally **Start
    tray at Windows sign-in**. Closing Settings does not quit the tray.
 3. Right-click the tray icon for **Settings**, **Mouse DPI**, **Refresh
@@ -25,7 +25,9 @@ worker processes of the same executable and time out without blocking the tray.
 New readings go to `%LOCALAPPDATA%\RazerLiteRust\cloud-flight.csv`. The app uses
 a new log file and does not edit or migrate any existing battery tray history.
 Windows startup uses its own per-user entry; it does not replace the legacy
-app's startup entry or apply peripheral settings at sign-in.
+app's startup entry or apply peripheral settings at sign-in. If you enabled
+startup in the earlier Rust preview, toggle it off and back on in GearShelf
+to point the existing startup entry at the renamed EXE.
 
 The Razer packet layouts come from the C# implementation in this repository.
 Cloud Flight wire details can be compared with the public

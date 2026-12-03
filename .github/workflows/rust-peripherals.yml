@@ -1,4 +1,4 @@
-name: Rust peripheral app
+name: GearShelf Windows
 
 on:
   pull_request:
@@ -20,8 +20,13 @@ jobs:
       - run: cargo +stable build --release --locked --manifest-path rust/Cargo.toml
         env:
           RUSTFLAGS: -C target-feature=+crt-static
+      - name: Stage GearShelf.exe
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item rust/target/release/gearshelf.exe dist/GearShelf.exe
       - uses: actions/upload-artifact@v4
         with:
-          name: RazerLite-Rust-Windows
-          path: rust/target/release/razerlite.exe
+          name: GearShelf-Windows
+          path: dist/GearShelf.exe
           if-no-files-found: error

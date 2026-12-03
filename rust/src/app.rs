@@ -100,7 +100,7 @@ unsafe fn the_window(tray: bool) {
     // Let Windows scale this fixed-size layout on high-DPI displays.
     let h = GetModuleHandleW(null());
     let name = wide("RazerLiteRustWindow");
-    let title = wide("RazerLite | Peripheral settings");
+    let title = wide("GearShelf | Peripheral settings");
     let mut class = WNDCLASSW::default();
     class.hInstance = h;
     class.lpszClassName = name.as_ptr();
@@ -357,7 +357,7 @@ unsafe fn dialog(hwnd: HWND, msg: &str, failed: bool) {
     MessageBoxW(
         hwnd,
         wide(msg).as_ptr(),
-        wide("RazerLite").as_ptr(),
+        wide("GearShelf").as_ptr(),
         MB_OK
             | if failed {
                 MB_ICONWARNING
@@ -461,7 +461,8 @@ unsafe fn refresh_icon(hwnd: HWND, s: &mut State, add: bool) {
     } else {
         new_icon
     };
-    for (out, ch) in n.szTip.iter_mut().take(127).zip(s.battery.encode_utf16()) {
+    let tooltip = format!("GearShelf · {}", s.battery);
+    for (out, ch) in n.szTip.iter_mut().take(127).zip(tooltip.encode_utf16()) {
         *out = ch;
     }
     let operation = if add { NIM_ADD } else { NIM_MODIFY };

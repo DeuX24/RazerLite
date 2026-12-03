@@ -1,6 +1,6 @@
 # RazerLite
 
-> New Rust preview: [single-EXE settings + Cloud Flight tray](rust/README.md).
+> **GearShelf**, the new all-Rust preview: [single-EXE settings + Cloud Flight tray](rust/README.md).
 > The instructions below describe the existing C# version.
 
 Ultra-lightweight, standalone Windows utility to configure legacy and Chroma Razer peripherals without Razer Synapse, accounts, or background services.
