@@ -1,6 +1,11 @@
 name: GearShelf Windows
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'rust/**'
+      - '.github/workflows/rust-peripherals.yml'
   pull_request:
     paths:
       - 'rust/**'
